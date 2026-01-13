@@ -1,0 +1,57 @@
+<p *ngIf="messageInfo">{{ messageInfo }}</p>
+
+<p>Taux EUR/USD : {{ taux }}</p>
+
+<p>
+  <label>
+    <input type="checkbox" [(ngModel)]="tauxForceActif" (change)="ajouterHistorique()" />
+    Forcer un taux
+  </label>
+</p>
+
+<p>
+  <label>Taux forcé :</label>
+  <input
+    type="number"
+    [(ngModel)]="tauxForce"
+    [disabled]="!tauxForceActif"
+    step="0.0001"
+    (change)="ajouterHistorique()"
+  />
+</p>
+
+<p>Taux actif : {{ tauxActif }}</p>
+
+<p>
+  Mode :
+  <button type="button" (click)="switchMode('EUR')">EUR</button>
+  <button type="button" (click)="switchMode('USD')">USD</button>
+</p>
+
+<p>Mode actuel : {{ mode }}</p>
+<label>Montant {{ deviseEntree }} :</label>
+<input type="number" [(ngModel)]="montant" (change)="ajouterHistorique()" />
+
+<p>Valeur en {{ deviseSortie }} : {{ montantConverti }}</p>
+
+
+<h3>Historique (5 dernières conversions)</h3>
+
+<table *ngIf="historique.length > 0">
+  <thead>
+    <tr>
+      <th>Taux réel</th>
+      <th>Taux forcé</th>
+      <th>Entrée</th>
+      <th>Sortie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let h of historique">
+      <td>{{ h.tauxReel }}</td>
+      <td>{{ h.tauxForce !== null ? h.tauxForce : '-' }}</td>
+      <td>{{ h.entree }}</td>
+      <td>{{ h.sortie }}</td>
+    </tr>
+  </tbody>
+</table>
